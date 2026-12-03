@@ -103,12 +103,11 @@ def train_eval():
                 preds = val_logits[test_idx].argmax(dim=1).cpu().numpy()
                 y_true = y[test_idx].cpu().numpy()
 
-                avg_method = 'weighted' if num_classes == 2 else 'macro'
 
                 acc = accuracy_score(y_true, preds)
-                prec = precision_score(y_true, preds, average=avg_method, zero_division=0)
-                rec = recall_score(y_true, preds, average=avg_method, zero_division=0)
-                f1 = f1_score(y_true, preds, average=avg_method, zero_division=0)
+                prec = precision_score(y_true, preds, average='macro', zero_division=0)
+                rec = recall_score(y_true, preds, average='macro', zero_division=0)
+                f1 = f1_score(y_true, preds, average='macro', zero_division=0)
                 f1_weighted = f1_score(y_true, preds, average='weighted', zero_division=0)
 
                 if f1 > best_fold_f1:
